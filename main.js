@@ -8,6 +8,11 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
+  var top = document.getElementById('site-top');
+  function onScroll() { if (top) top.classList.toggle('scrolled', window.scrollY > 40 || (nav && nav.classList.contains('open'))); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  if (btn) btn.addEventListener('click', onScroll);
+  onScroll();
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
   // PREVIEW: the quote form isn't connected yet
