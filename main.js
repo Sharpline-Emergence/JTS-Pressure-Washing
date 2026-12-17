@@ -13,6 +13,37 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   if (btn) btn.addEventListener('click', onScroll);
   onScroll();
+  // Homepage hero: photo + headline slideshow
+  var hero = document.querySelector('.hero-text');
+  if (hero) {
+    var bgs = document.querySelectorAll('.hero-slides span');
+    var msgs = hero.querySelectorAll('.hero-msg');
+    var bars = document.querySelectorAll('.hero-bars button');
+    var count = document.querySelector('.hero-count b');
+    var cur = 0, timer, DELAY = 7000;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(n) {
+      cur = (n + msgs.length) % msgs.length;
+      for (var i = 0; i < msgs.length; i++) {
+        var on = i === cur;
+        msgs[i].classList.toggle('is-active', on);
+        msgs[i].setAttribute('aria-hidden', on ? 'false' : 'true');
+        if (bgs[i]) bgs[i].classList.toggle('is-active', on);
+        if (bars[i]) {
+          bars[i].classList.remove('is-active', 'is-done');
+          if (i < cur) bars[i].classList.add('is-done');
+        }
+      }
+      if (bars[cur]) { void bars[cur].offsetWidth; bars[cur].classList.add('is-active'); }
+      if (count) count.textContent = '0' + (cur + 1);
+      clearTimeout(timer);
+      if (!still) timer = setTimeout(function () { show(cur + 1); }, DELAY);
+    }
+    for (var b = 0; b < bars.length; b++) {
+      (function (k) { bars[k].addEventListener('click', function () { show(k); }); })(b);
+    }
+    show(0);
+  }
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
   // PREVIEW: the quote form isn't connected yet
