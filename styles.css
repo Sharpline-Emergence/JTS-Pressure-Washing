@@ -2,8 +2,8 @@
    Built by Sharpline Digital */
 
 :root {
-  --ink: #0e1a24;
-  --ink-2: #1b2b38;
+  --ink: #0a1a33;
+  --ink-2: #12284a;
   --blue: #1670c4;
   --blue-dark: #0f5596;
   --aqua: #e8f3fb;
@@ -101,7 +101,7 @@ p { margin: 0 0 1em; }
 .site-header { background: transparent; border-bottom: 1px solid rgba(255,255,255,.14); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 84px; }
 .topbar { background: transparent; border-bottom: 1px solid rgba(255,255,255,.12); }
-.site-top.scrolled { background: #fff; box-shadow: 0 4px 18px rgba(14,26,36,.12); }
+.site-top.scrolled { background: #fff; box-shadow: 0 4px 18px rgba(10,26,51,.14); }
 .site-top.scrolled .topbar { display: none; }
 .site-top.scrolled .site-header { border-bottom-color: var(--line); }
 .site-top.scrolled .site-header .wrap { min-height: 70px; }
@@ -144,10 +144,14 @@ p { margin: 0 0 1em; }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: 1;
   background:
-    linear-gradient(180deg, rgba(14,26,36,.65) 0, rgba(14,26,36,0) 240px),
-    linear-gradient(100deg, rgba(14,26,36,.88) 0%, rgba(14,26,36,.62) 45%, rgba(14,26,36,.18) 100%);
+    linear-gradient(180deg, rgba(6,18,40,.6) 0, rgba(6,18,40,0) 240px),
+    linear-gradient(100deg, rgba(6,18,42,.94) 0%, rgba(8,26,60,.84) 45%, rgba(10,36,82,.68) 100%);
 }
-.hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+/* blue colour wash over the photos */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: #0b2f6b; mix-blend-mode: color; opacity: .5;
+}
 .hero .wrap { position: relative; z-index: 2; width: 100%; padding-top: 190px; padding-bottom: 110px; }
 .hero h1 { color: #fff; max-width: 760px; }
 .hero .lead { color: #d3dee6; font-size: 1.25rem; max-width: 620px; margin-bottom: 30px; }
@@ -362,7 +366,7 @@ p { margin: 0 0 1em; }
   .trust ul { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
-  .hero::after { background: linear-gradient(180deg, rgba(14,26,36,.55), rgba(14,26,36,.85)); }
+  .hero::after { background: linear-gradient(180deg, rgba(8,24,54,.7), rgba(8,24,54,.9)); }
   body { font-size: 16px; padding-bottom: 64px; }
   .section { padding: 60px 0; }
   .hero .wrap { padding-top: 175px; padding-bottom: 90px; }
