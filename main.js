@@ -56,6 +56,12 @@
   // On narrow screens the map scrolls sideways: start it centred on Rosedale
   var map = document.querySelector('.area-map');
   if (map && map.scrollWidth > map.clientWidth) map.scrollLeft = (map.scrollWidth - map.clientWidth) * 0.75;
+  // Email addresses are stored backwards and put together here, so spam robots can't read them
+  document.querySelectorAll('a.js-email').forEach(function (a) {
+    var addr = a.getAttribute('data-u').split('').reverse().join('') + '@' + a.getAttribute('data-d').split('').reverse().join('');
+    a.href = 'mailto:' + addr;
+    a.textContent = addr;
+  });
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
   // PREVIEW: the quote form isn't connected yet
