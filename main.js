@@ -44,6 +44,14 @@
       (function (k) { bars[k].addEventListener('click', function () { show(k); }); })(b);
     }
     show(0);
+    function loadRest() {
+      for (var k = 0; k < bgs.length; k++) {
+        var src = bgs[k].getAttribute('data-bg');
+        if (src) { bgs[k].style.backgroundImage = 'url(' + src + ')'; bgs[k].removeAttribute('data-bg'); }
+      }
+    }
+    if (document.readyState === 'complete') setTimeout(loadRest, 300);
+    else window.addEventListener('load', function () { setTimeout(loadRest, 300); });
   }
   // On narrow screens the map scrolls sideways: start it centred on Rosedale
   var map = document.querySelector('.area-map');

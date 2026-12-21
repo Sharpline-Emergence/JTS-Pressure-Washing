@@ -536,3 +536,8 @@ p { margin: 0 0 1em; }
 .facts-card dd { margin: 0; color: #fff; font-weight: 600; }
 .facts-card .btn { width: 100%; }
 @media (max-width: 640px) { .facts-card dl div { grid-template-columns: 1fr; gap: 2px; } .facts-card { padding: 24px 22px; } }
+
+/* Homepage first slide: small file for phones, full size for larger screens */
+.hero-home { background: #0a1a33; }
+.slide-truck { background-image: url(images/truck-trailer-wide.webp); background-position: 70% center; }
+@media (max-width: 640px) { .slide-truck { background-image: url(images/truck-trailer-phone.webp); background-position: center; } }
