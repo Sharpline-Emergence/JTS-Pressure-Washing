@@ -541,3 +541,11 @@ p { margin: 0 0 1em; }
 .hero-home { background: #0a1a33; }
 .slide-truck { background-image: url(images/truck-trailer-wide.webp); background-position: 70% center; }
 @media (max-width: 640px) { .slide-truck { background-image: url(images/truck-trailer-phone.webp); background-position: center; } }
+
+/* ContractorCheck badge */
+.cc-badge { display: inline-flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; margin-top: 8px; box-shadow: var(--shadow); }
+.cc-badge img { height: 36px; width: auto; }
+.cc-badge span { font-family: "Barlow Condensed", sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; font-size: .85rem; color: var(--muted); border-left: 1px solid var(--line); padding-left: 12px; }
+.cc-small { padding: 7px 12px; margin-top: 4px; box-shadow: none; border: 0; }
+.cc-small img { height: 28px; }
+.cc-small span { font-size: .75rem; }
