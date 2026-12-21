@@ -500,3 +500,39 @@ p { margin: 0 0 1em; }
   .area-map figcaption .k-note { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .m-pulse { animation: none; opacity: 0; } }
+
+/* Keep the McDonald's signs in frame on the night photos */
+.photo img[src$="storefront-night.webp"], .photo img[src$="hero-restaurant-night.webp"] { object-position: center 6%; }
+
+/* Slides that should keep their real colours (e.g. McDonald's red and gold) */
+.hero::before, .hero::after { transition: opacity 1.2s ease; }
+.hero.true-colour::before { opacity: 0; }
+.hero-slides span[data-tint="off"]::after {
+  content: ""; position: absolute; inset: 0;
+}
+.hero.true-colour::after {
+  background:
+    linear-gradient(180deg, rgba(6,18,40,.6) 0, rgba(6,18,40,0) 240px),
+    linear-gradient(100deg, rgba(6,18,42,.94) 0%, rgba(8,26,60,.82) 38%, rgba(8,26,60,.25) 62%, rgba(8,26,60,0) 100%);
+}
+@media (max-width: 640px) {
+  .hero.true-colour::after { background: linear-gradient(180deg, rgba(8,24,54,.72), rgba(8,24,54,.88)); }
+}
+
+/* About: story placeholder + facts card */
+.story-pending {
+  border: 1.5px dashed #b9c7d6; border-radius: var(--radius); background: var(--bg-soft);
+  padding: 20px 22px; margin-top: 8px; color: var(--muted);
+}
+.story-pending b { display: block; color: var(--ink); font-family: "Barlow Condensed", sans-serif; font-size: 1.25rem; margin-bottom: 4px; }
+.facts-card {
+  background: var(--ink); color: #cfd9e3; border-radius: var(--radius); padding: 30px 32px;
+  box-shadow: 0 18px 40px rgba(10,26,51,.22); border-top: 3px solid var(--accent);
+}
+.facts-card h3 { color: #fff; margin-bottom: 14px; }
+.facts-card dl { margin: 0 0 24px; }
+.facts-card dl div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.facts-card dt { color: var(--accent-light); font-family: "Barlow Condensed", sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; font-size: .9rem; }
+.facts-card dd { margin: 0; color: #fff; font-weight: 600; }
+.facts-card .btn { width: 100%; }
+@media (max-width: 640px) { .facts-card dl div { grid-template-columns: 1fr; gap: 2px; } .facts-card { padding: 24px 22px; } }

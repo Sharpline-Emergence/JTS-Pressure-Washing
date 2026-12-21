@@ -29,6 +29,7 @@
         msgs[i].classList.toggle('is-active', on);
         msgs[i].setAttribute('aria-hidden', on ? 'false' : 'true');
         if (bgs[i]) bgs[i].classList.toggle('is-active', on);
+        if (on && bgs[i]) { var h = bgs[i].closest('.hero'); if (h) h.classList.toggle('true-colour', bgs[i].getAttribute('data-tint') === 'off'); }
         if (bars[i]) {
           bars[i].classList.remove('is-active', 'is-done');
           if (i < cur) bars[i].classList.add('is-done');
