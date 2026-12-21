@@ -64,13 +64,34 @@
   });
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
-  // PREVIEW: the quote form isn't connected yet
+  // Quote form: send to Formspree without leaving the page
   document.querySelectorAll('form.form').forEach(function (f) {
+    var pageField = f.querySelector('input[name="page"]');
+    if (pageField) pageField.value = document.title;
+    var status = document.createElement('p');
+    status.className = 'form-status';
+    status.setAttribute('role', 'status');
+    f.appendChild(status);
     f.addEventListener('submit', function (e) {
-      if (f.action.indexOf('REPLACE_ME') !== -1) {
-        e.preventDefault();
-        alert('Preview only: the quote form will be connected before launch.');
-      }
+      e.preventDefault();
+      var btn = f.querySelector('button[type="submit"]');
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      status.className = 'form-status'; status.textContent = '';
+      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          if (r.ok) {
+            f.innerHTML = '<div class="form-thanks"><h3>Thanks, we’ve got your request.</h3>' +
+              '<p>We aim to reply within 24 hours. If it’s urgent, call us at <a href="tel:+17787721770">778-772-1770</a>.</p></div>';
+            return;
+          }
+          return r.json().then(function (d) { throw new Error(d && d.errors ? d.errors.map(function (x) { return x.message; }).join(' ') : ''); });
+        })
+        .catch(function (err) {
+          btn.disabled = false; btn.textContent = label;
+          status.className = 'form-status is-error';
+          status.textContent = (err && err.message ? err.message + ' ' : '') + 'Sorry, something went wrong. Please try again, or call 778-772-1770.';
+        });
     });
   });
 })();
