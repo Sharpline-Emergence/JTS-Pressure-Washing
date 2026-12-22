@@ -556,3 +556,6 @@ p { margin: 0 0 1em; }
 .form-thanks { text-align: center; padding: 30px 10px; }
 .form-thanks h3 { color: var(--accent-dark); margin-bottom: 8px; }
 .form-thanks p { color: var(--muted); margin: 0; }
+
+.m-baselink .m-strong { fill: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.m-baselink:hover .m-strong { fill: var(--accent-light); }
