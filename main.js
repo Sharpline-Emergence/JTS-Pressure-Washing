@@ -9,7 +9,10 @@
     });
   }
   var top = document.getElementById('site-top');
-  function onScroll() { if (top) top.classList.toggle('scrolled', window.scrollY > 40 || (nav && nav.classList.contains('open'))); }
+  function onScroll() {
+    if (top) top.classList.toggle('scrolled', window.scrollY > 40 || (nav && nav.classList.contains('open')));
+    document.body.classList.toggle('has-scrolled', window.scrollY > 40);
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
   if (btn) btn.addEventListener('click', onScroll);
   onScroll();
